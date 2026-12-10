@@ -1,0 +1,152 @@
+/* ... existing code ... /
+/ ========================================================================= /
+/ 3. STICKY NAVBAR, ACTIVE SCROLLSPY & BILINGUAL TOGGLE                     /
+/ ========================================================================= */
+.navbar-kemenhub {
+background: rgba(3, 2, 50, 0.96);
+backdrop-filter: blur(12px);
+border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+transition: all 0.3s ease;
+}
+
+.navbar-kemenhub .navbar-brand {
+font-family: 'Playfair Display', serif;
+font-weight: 700;
+font-size: 0.92rem;
+color: #F8FAFC;
+letter-spacing: 0.3px;
+max-width: 54vw;
+}
+
+@media (min-width: 992px) {
+.navbar-kemenhub .navbar-brand {
+font-size: 0.9rem;
+max-width: none;
+}
+}
+
+@media (min-width: 1200px) {
+.navbar-kemenhub .navbar-brand {
+font-size: 1rem;
+}
+}
+
+.navbar-kemenhub .nav-link {
+color: rgba(248, 250, 252, 0.85);
+font-size: 0.82rem;
+font-weight: 600;
+padding: 0.42rem 0.62rem;
+border-radius: 10px;
+border: 1px solid rgba(212, 175, 55, 0.18);
+background: rgba(6, 4, 74, 0.45);
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+white-space: nowrap;
+}
+
+.navbar-kemenhub .nav-link:hover {
+color: var(--gold-light);
+background: rgba(13, 9, 125, 0.75);
+border-color: rgba(212, 175, 55, 0.55);
+}
+
+/* Desktop behavior: Show ONLY number when inactive, expand Name smoothly when active */
+@media (min-width: 992px) {
+.navbar-kemenhub .nav-link {
+min-width: 34px;
+padding: 0.4rem 0.55rem;
+}
+
+.navbar-kemenhub .nav-link .nav-label {
+display: inline-block;
+max-width: 0;
+opacity: 0;
+overflow: hidden;
+margin-left: 0;
+transition: max-width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+opacity 0.25s ease,
+margin-left 0.3s ease;
+}
+
+.navbar-kemenhub .nav-link.active {
+padding: 0.42rem 0.82rem;
+}
+
+.navbar-kemenhub .nav-link.active .nav-label {
+max-width: 185px;
+opacity: 1;
+margin-left: 6px;
+}
+
+/* Subtle floating tooltip on hover for inactive numbered pills */
+.navbar-kemenhub .nav-link:not(.active)::before {
+content: attr(data-tooltip);
+position: absolute;
+top: calc(100% + 9px);
+left: 50%;
+transform: translateX(-50%) translateY(-4px);
+background: var(--shade-1-midnight);
+color: var(--gold-light);
+border: 1px solid var(--gold-primary);
+font-size: 0.72rem;
+font-weight: 600;
+padding: 3px 10px;
+border-radius: 6px;
+white-space: nowrap;
+opacity: 0;
+pointer-events: none;
+box-shadow: 0 6px 16px rgba(3, 2, 50, 0.45);
+transition: opacity 0.2s ease, transform 0.2s ease;
+z-index: 1050;
+}
+
+.navbar-kemenhub .nav-link:not(.active):hover::before {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+}
+
+/* Mobile/Tablet collapsed menu: show full number + name */
+@media (max-width: 991.98px) {
+.navbar-kemenhub .nav-link {
+width: 100%;
+justify-content: flex-start;
+padding: 0.55rem 0.85rem;
+}
+
+.navbar-kemenhub .nav-link .nav-label {
+margin-left: 8px;
+}
+}
+
+.navbar-kemenhub .nav-link.active {
+color: var(--gold-light) !important;
+font-weight: 700;
+background: linear-gradient(135deg, var(--shade-4-cobalt), var(--shade-5-sapphire));
+border-color: rgba(212, 175, 55, 0.8);
+box-shadow: 0 4px 16px rgba(17, 12, 153, 0.65);
+}
+
+.navbar-kemenhub .nav-link.active::after {
+content: "";
+position: absolute;
+left: 50%;
+bottom: -5px;
+transform: translateX(-50%);
+width: 65%;
+height: 3px;
+border-radius: 4px;
+background: linear-gradient(90deg, var(--gold-primary), var(--gold-light));
+box-shadow: 0 0 8px rgba(243, 210, 102, 0.85);
+}
+
+.nav-num {
+color: var(--gold-light);
+font-weight: 700;
+font-size: 0.76rem;
+letter-spacing: 0.3px;
+}
+/* ... existing code ... */
