@@ -1,39 +1,16 @@
 // =========================================================================
-// 6. BILINGUAL SWITCHER (ID / EN)
+// 1. IMAGE FALLBACK UTILITIES (SAFE SVG GENERATORS)
 // =========================================================================
-function applyLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-
-  // Update toggle pill active UI
-  document.querySelectorAll(".lang-option").forEach(opt => {
-    opt.classList.toggle("active", opt.dataset.lang === lang);
-  });
-
-  // Translate all static elements with data-i18n
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (i18n[lang] && i18n[lang][key]) {
-      el.textContent = i18n[lang][key];
+function escapeXml(str) {
+  return String(str).replace(/[<>&'"]/g, function (ch) {
+    switch (ch) {
+      case "<": return "&lt;";
+      case ">": return "&gt;";
+      case "&": return "&amp;";
+      case "'": return "&apos;";
+      case "\"": return "&quot;";
+      default: return ch;
     }
-  });
-
-  // Sync navbar hover tooltips with active language
-  document.querySelectorAll("#mainNavbar .nav-link").forEach(link => {
-    const labelEl = link.querySelector("[data-i18n]");
-    if (labelEl) {
-      link.setAttribute("data-tooltip", labelEl.textContent.trim());
-    }
-  });
-
-  // Sync active section pill text in new language
-  if (typeof updateActiveNavSection === "function") {
-    updateActiveNavSection();
-  }
-
-  // Re-render dynamic certificates in active language
-  renderCertificates();
-}
   });
 }
 
@@ -100,7 +77,7 @@ window.handleCertImgFallback = function (imgEl, certId, side) {
   imgEl.src = createCertFallbackSVG(title, sideLabel, isBack);
 };
 
-// Check if static local images failed before script.js finished loading
+// Verify if local static images failed before script.js loaded
 (function verifyStaticImages() {
   const portrait = document.getElementById("heroPortraitImg");
   if (portrait && portrait.complete && portrait.naturalWidth === 0) {
@@ -476,3 +453,594 @@ const certificatesData = [
     },
     description: {
       id: "Meraih peringkat ke-3 tingkat nasional dalam lomba penulisan esai ilmiah bertema \"Pentingnya Keselamatan dan Kesehatan Kerja dalam Revolusi Industri 5.0 Guna Mewujudkan Lingkungan Kerja yang Ideal\".",
+      en: "Awarded 3rd place nationally in the scientific essay competition themed \"The Importance of Occupational Safety and Health in Industry 5.0 Toward an Ideal Work Environment\"."
+    }
+  },
+  {
+    id: "cert-karakter",
+    category: "pelatihan",
+    isDoubleSided: true,
+    frontImg: "pel (2).jpg",
+    backImg: "pel (1).jpg",
+    meta: "No. 0049794/KEMENHUB/BP3KSDMT/VI/2026 • 8–12 Juni 2026 (38 Jam Pelatihan)",
+    catLabel: { id: "Diklat Karakter CPNS", en: "Civil Servant Character Training" },
+    title: {
+      id: "Pendidikan dan Pelatihan Pembangunan Karakter CPNS Kemenhub (Gelombang 3)",
+      en: "Character Building Education & Training for Kemenhub Civil Servants (Batch 3)"
+    },
+    issuer: {
+      id: "Balai Pendidikan dan Pelatihan Pembangunan Karakter SDM Transportasi, BPSDMP Kemenhub",
+      en: "Transportation HR Character Building Training Center, BPSDMP Kemenhub"
+    },
+    description: {
+      id: "Halaman depan memuat sertifikat kelulusan diklat; halaman belakang memuat rincian 10 materi pelatihan (38 JP) mencakup self-assessment, team building, ketangguhan fisik & mental, strategi adaptasi Gen Z, serta innovative & social project.",
+      en: "Front page displays the completion certificate; back page details 10 training modules (38 credit hours) covering self-assessment, team building, physical & mental resilience, Gen Z workplace adaptation, and innovative & social projects."
+    }
+  },
+  {
+    id: "cert-padi",
+    category: "pelatihan",
+    isDoubleSided: true,
+    frontImg: "kpk (2).jpg",
+    backImg: "kpk (1).jpg",
+    meta: "No. SR.PPSDMAP PADI 1303 Tahun 2025 • 10 November 2025 (16 Jam Pelatihan)",
+    catLabel: { id: "Integritas & Antikorupsi • KPK", en: "Integrity & Anti-Corruption • KPK" },
+    title: {
+      id: "E-Learning Pengetahuan Antikorupsi dan Integritas (PADI)",
+      en: "Anti-Corruption and Integrity Knowledge (PADI) E-Learning"
+    },
+    issuer: {
+      id: "PPSDM Aparatur Perhubungan (Kemenhub) & Pusat Edukasi Antikorupsi KPK",
+      en: "Transportation Apparatus HR Center (Kemenhub) & KPK Anti-Corruption Education Center"
+    },
+    description: {
+      id: "Halaman depan memuat sertifikat kolaborasi Kemenhub–KPK; halaman belakang memuat rincian 4 modul pembelajaran (16 JP): Mengapa Korupsi Harus Diberantas, Pahami Dulu Baru Lawan, Pilih Strategi Rancang Aksi, dan Aksi Integritas.",
+      en: "Front page shows the joint Kemenhub–KPK certificate; back page outlines 4 modules (16 credit hours) on anti-corruption awareness, prevention strategy design, and workplace integrity action."
+    }
+  },
+  {
+    id: "cert-pbj",
+    category: "pelatihan",
+    isDoubleSided: false,
+    frontImg: "4.jpg",
+    backImg: null,
+    meta: "No. SR.BPSDMP PBJ-CPNS 1303 Tahun 2025 • 14 Agustus 2025 (12 Jam Pelatihan)",
+    catLabel: { id: "Pembekalan Teknis ASN", en: "Civil Servant Technical Briefing" },
+    title: {
+      id: "Pembekalan Pengantar Pengadaan Barang/Jasa Pemerintah",
+      en: "Introduction to Government Procurement of Goods and Services Briefing"
+    },
+    issuer: {
+      id: "Pusat Pengembangan SDM Aparatur Perhubungan, Kementerian Perhubungan RI",
+      en: "Center for Transportation Apparatus HR Development, Ministry of Transportation RI"
+    },
+    description: {
+      id: "Pembekalan khusus bagi Calon ASN jalur Pola Pembibitan mengenai prinsip akuntabilitas, regulasi dasar, serta tata kelola pengadaan barang/jasa di instansi pemerintah.",
+      en: "Specialized briefing for academy-track civil servant candidates covering accountability principles, regulatory frameworks, and public procurement governance."
+    }
+  },
+  {
+    id: "cert-humas",
+    category: "pelatihan",
+    isDoubleSided: false,
+    frontImg: "6.jpg",
+    backImg: null,
+    meta: "No. SR.BPSDMP Humas-Polbit 1303 Tahun 2025 • 12 September 2025",
+    catLabel: { id: "Komunikasi Publik • Kemenhub", en: "Public Relations • Kemenhub" },
+    title: {
+      id: "Tips dan Trik Singkat Menjadi Humas Pemerintah Bagi Lulusan Pola Pembibitan",
+      en: "Practical Strategies for Government Public Relations for Academy Graduates"
+    },
+    issuer: {
+      id: "Badan Pengembangan SDM Perhubungan, Kementerian Perhubungan RI",
+      en: "Transportation Human Resources Development Agency, Ministry of Transportation RI"
+    },
+    description: {
+      id: "Pelatihan komunikasi publik, strategi kehumasan instansi pemerintah, serta penyampaian informasi layanan transportasi yang efektif dan edukatif kepada masyarakat.",
+      en: "Training on public communication, government PR strategy, and delivering clear, engaging transportation service information to the public."
+    }
+  },
+  {
+    id: "cert-darat",
+    category: "pelatihan",
+    isDoubleSided: false,
+    frontImg: "2.jpg",
+    backImg: null,
+    meta: "No. SR.PPSDMAP Darat-Polbit 1303 Tahun 2025 • 26 September 2025",
+    catLabel: { id: "Pelatihan Teknis • Kemenhub", en: "Technical Training • Kemenhub" },
+    title: {
+      id: "Pembekalan Pelatihan Teknis Orientasi Transportasi Darat",
+      en: "Land Transportation Orientation Technical Training Briefing"
+    },
+    issuer: {
+      id: "Badan Pengembangan SDM Perhubungan, Kementerian Perhubungan RI",
+      en: "Transportation Human Resources Development Agency, Ministry of Transportation RI"
+    },
+    description: {
+      id: "Pembekalan teknis menyeluruh mengenai kebijakan penyelenggaraan, tata kelola operasional, dan pengawasan sektor transportasi darat bagi lulusan Pola Pembibitan.",
+      en: "Comprehensive technical orientation covering operational governance, policy frameworks, and regulatory oversight in the land transportation sector."
+    }
+  },
+  {
+    id: "cert-multimoda",
+    category: "pelatihan",
+    isDoubleSided: false,
+    frontImg: "3.jpg",
+    backImg: null,
+    meta: "No. SR.BPSDMP ITM-Polbit 1303 Tahun 2025 • 1 Oktober 2025",
+    catLabel: { id: "Pelatihan Teknis • Kemenhub", en: "Technical Training • Kemenhub" },
+    title: {
+      id: "Pembekalan Pelatihan Teknis Pengantar Angkutan Multimoda dan Integrasi Transportasi",
+      en: "Introduction to Multimodal Transport and Transportation Integration Briefing"
+    },
+    issuer: {
+      id: "Badan Pengembangan SDM Perhubungan, Kementerian Perhubungan RI",
+      en: "Transportation Human Resources Development Agency, Ministry of Transportation RI"
+    },
+    description: {
+      id: "Pembekalan teknis mengenai konektivitas antarmoda, efisiensi rantai pasok logistik, serta perencanaan integrasi sistem transportasi nasional yang berkelanjutan.",
+      en: "Technical training on intermodal connectivity, logistics supply chain efficiency, and sustainable national transportation network integration."
+    }
+  }
+];
+
+// =========================================================================
+// 4. APPLICATION STATE
+// =========================================================================
+let currentLang = "id";
+let activeCertFilter = "all";
+const flippedCardsState = {};
+
+// =========================================================================
+// 5. RENDER CERTIFICATES GRID WITH 3D FLIP-BOOK FUNCTIONALITY
+// =========================================================================
+function renderCertificates() {
+  const grid = document.getElementById("certificatesGrid");
+  if (!grid) return;
+
+  const filtered = activeCertFilter === "all"
+    ? certificatesData
+    : certificatesData.filter(c => c.category === activeCertFilter);
+
+  grid.innerHTML = filtered.map(cert => {
+    const isFlipped = !!flippedCardsState[cert.id];
+    const title = cert.title[currentLang];
+    const issuer = cert.issuer[currentLang];
+    const desc = cert.description[currentLang];
+    const catLabel = cert.catLabel[currentLang];
+    const sideText = isFlipped ? i18n[currentLang].side_back : i18n[currentLang].side_front;
+    const badgeBookText = cert.isDoubleSided ? i18n[currentLang].book_tag : i18n[currentLang].single_tag;
+
+    return `
+      <div class="col-md-6 col-lg-4 cert-grid-item">
+        <article class="cert-card">
+          <!-- Interactive 3D Book Viewer -->
+          <div class="flip-book-scene">
+            ${cert.isDoubleSided ? `<div class="book-spine-indicator"></div>` : ""}
+            <span class="page-side-pill" id="pill-${cert.id}">
+              <i class="bi ${cert.isDoubleSided ? 'bi-book-half' : 'bi-file-earmark-check'} me-1"></i>
+              ${cert.isDoubleSided ? sideText : i18n[currentLang].side_front}
+            </span>
+            <span class="book-mode-badge">
+              ${badgeBookText}
+            </span>
+
+            <div class="flip-book-inner ${isFlipped ? 'is-flipped' : ''}" id="book-${cert.id}">
+              <!-- FRONT SIDE -->
+              <div class="flip-face flip-front">
+                <img
+                  src="${cert.frontImg}"
+                  alt="${title} - Front"
+                  onerror="window.handleCertImgFallback && window.handleCertImgFallback(this, '${cert.id}', 'front')"
+                />
+              </div>
+              <!-- BACK SIDE (Only for 2-sided certs) -->
+              ${cert.isDoubleSided ? `
+                <div class="flip-face flip-back">
+                  <img
+                    src="${cert.backImg}"
+                    alt="${title} - Back"
+                    onerror="window.handleCertImgFallback && window.handleCertImgFallback(this, '${cert.id}', 'back')"
+                  />
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Card Content & Explanation -->
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div>
+              <span class="cert-cat-tag">${catLabel}</span>
+              <h3 class="h6 fw-bold mb-1" style="color:#030232;line-height:1.45;">${title}</h3>
+              <div class="small fw-semibold mb-1" style="color:#0D097D;">${issuer}</div>
+              <div class="text-muted mb-3" style="font-size:0.76rem;">
+                <i class="bi bi-patch-check-fill me-1" style="color:#110C99;"></i>${cert.meta}
+              </div>
+              <p class="small text-secondary mb-3" style="line-height:1.65;">${desc}</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-auto pt-2 border-top d-flex gap-2">
+              ${cert.isDoubleSided ? `
+                <button type="button" class="btn btn-flip-book flex-grow-1" onclick="toggleCardFlip('${cert.id}')">
+                  <i class="bi bi-arrow-repeat me-1"></i> ${i18n[currentLang].btn_flip}
+                </button>
+              ` : ""}
+              <button type="button" class="btn btn-inspect-cert ${cert.isDoubleSided ? '' : 'w-100'}" onclick="openCertModal('${cert.id}')">
+                <i class="bi bi-arrows-fullscreen me-1"></i> ${i18n[currentLang].btn_inspect}
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    `;
+  }).join("");
+}
+
+window.toggleCardFlip = function (certId) {
+  flippedCardsState[certId] = !flippedCardsState[certId];
+  const bookEl = document.getElementById(`book-${certId}`);
+  const pillEl = document.getElementById(`pill-${certId}`);
+  if (bookEl && pillEl) {
+    bookEl.classList.toggle("is-flipped", flippedCardsState[certId]);
+    const label = flippedCardsState[certId] ? i18n[currentLang].side_back : i18n[currentLang].side_front;
+    pillEl.innerHTML = `<i class="bi bi-book-half me-1"></i> ${label}`;
+  }
+};
+
+// =========================================================================
+// 6. FULLSCREEN MODAL BOOK INSPECTION
+// =========================================================================
+let modalCertObj = null;
+let modalIsFlipped = false;
+const modalEl = document.getElementById("certInspectModal");
+const certModalInstance = modalEl ? new bootstrap.Modal(modalEl) : null;
+
+window.openCertModal = function (certId) {
+  modalCertObj = certificatesData.find(c => c.id === certId);
+  if (!modalCertObj || !certModalInstance) return;
+
+  modalIsFlipped = !!flippedCardsState[certId];
+  const title = modalCertObj.title[currentLang];
+
+  document.getElementById("modalCertCategory").textContent = modalCertObj.catLabel[currentLang];
+  document.getElementById("certInspectModalLabel").textContent = title;
+  document.getElementById("modalCertIssuer").textContent = " " + modalCertObj.issuer[currentLang];
+  document.getElementById("modalCertMeta").textContent = " " + modalCertObj.meta;
+  document.getElementById("modalCertDesc").textContent = modalCertObj.description[currentLang];
+
+  const frontImg = document.getElementById("modalFrontImg");
+  const backImg = document.getElementById("modalBackImg");
+  const modalBookInner = document.getElementById("modalBookInner");
+  const flipControls = document.getElementById("modalFlipControls");
+
+  frontImg.src = modalCertObj.frontImg;
+  frontImg.onerror = function () {
+    this.onerror = null;
+    this.src = createCertFallbackSVG(title, i18n[currentLang].side_front, false);
+  };
+
+  if (modalCertObj.isDoubleSided) {
+    flipControls.classList.remove("d-none");
+    flipControls.classList.add("d-flex");
+    backImg.src = modalCertObj.backImg;
+    backImg.onerror = function () {
+      this.onerror = null;
+      this.src = createCertFallbackSVG(title, i18n[currentLang].side_back, true);
+    };
+  } else {
+    flipControls.classList.add("d-none");
+    flipControls.classList.remove("d-flex");
+    modalIsFlipped = false;
+  }
+
+  modalBookInner.classList.toggle("is-flipped", modalIsFlipped);
+  updateModalSideLabel();
+  certModalInstance.show();
+};
+
+function updateModalSideLabel() {
+  const statusEl = document.getElementById("modalSideStatus");
+  if (!statusEl) return;
+  statusEl.textContent = modalIsFlipped
+    ? `2 / 2 • ${i18n[currentLang].side_back}`
+    : `1 / 2 • ${i18n[currentLang].side_front}`;
+}
+
+const modalFlipBtn = document.getElementById("modalFlipBtn");
+if (modalFlipBtn) {
+  modalFlipBtn.addEventListener("click", function () {
+    if (!modalCertObj || !modalCertObj.isDoubleSided) return;
+    modalIsFlipped = !modalIsFlipped;
+    document.getElementById("modalBookInner").classList.toggle("is-flipped", modalIsFlipped);
+    updateModalSideLabel();
+  });
+}
+
+// =========================================================================
+// 7. BILINGUAL SWITCHER (ID / EN)
+// =========================================================================
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  // Update toggle pill active UI
+  document.querySelectorAll(".lang-option").forEach(opt => {
+    opt.classList.toggle("active", opt.dataset.lang === lang);
+  });
+
+  // Translate all static elements with data-i18n
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (i18n[lang] && i18n[lang][key]) {
+      el.textContent = i18n[lang][key];
+    }
+  });
+
+  // Sync navbar hover tooltips with active language
+  document.querySelectorAll("#mainNavbar .nav-link").forEach(link => {
+    const labelEl = link.querySelector("[data-i18n]");
+    if (labelEl) {
+      link.setAttribute("data-tooltip", labelEl.textContent.trim());
+    }
+  });
+
+  // Sync active section pill text in new language
+  updateActiveNavSection();
+
+  // Re-render dynamic certificates in active language
+  renderCertificates();
+}
+
+const langToggleBtn = document.getElementById("langToggle");
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", function () {
+    const nextLang = currentLang === "id" ? "en" : "id";
+    applyLanguage(nextLang);
+    showToast(nextLang === "id" ? "Bahasa diubah ke Bahasa Indonesia" : "Language switched to English");
+  });
+}
+
+// =========================================================================
+// 8. FILTER TABS FOR CERTIFICATES & DOCUMENTATION
+// =========================================================================
+document.querySelectorAll("#certFilterTabs .doc-filter-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("#certFilterTabs .doc-filter-btn").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+    activeCertFilter = this.dataset.certFilter;
+    renderCertificates();
+  });
+});
+
+document.querySelectorAll("#docFilters .doc-filter-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("#docFilters .doc-filter-btn").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+    const filter = this.dataset.docFilter;
+    document.querySelectorAll("#docGrid .doc-item").forEach(item => {
+      if (filter === "all" || item.dataset.docCat === filter) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  });
+});
+
+// =========================================================================
+// 9. TOAST NOTIFICATION & COPY EMAIL
+// =========================================================================
+function showToast(message) {
+  const toast = document.getElementById("customToast");
+  const toastText = document.getElementById("customToastText");
+  if (!toast || !toastText) return;
+  toastText.textContent = message;
+  toast.style.display = "flex";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3200);
+}
+
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", function () {
+    const emailText = document.getElementById("emailDisplayText").textContent.trim();
+    const tempInput = document.createElement("textarea");
+    tempInput.value = emailText;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+      document.execCommand("copy");
+      showToast(currentLang === "id" ? `Email disalin: ${emailText}` : `Email copied: ${emailText}`);
+    } catch (err) {
+      showToast(emailText);
+    }
+    document.body.removeChild(tempInput);
+  });
+}
+
+// Auto-collapse mobile navbar after clicking link
+document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
+  link.addEventListener("click", () => {
+    const navCollapse = document.getElementById("navbarNavContent");
+    if (navCollapse && navCollapse.classList.contains("show")) {
+      bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+    }
+  });
+});
+
+// =========================================================================
+// 10. REAL-TIME NAVBAR ACTIVE SECTION TRACKER (SCROLLSPY)
+// =========================================================================
+const sectionMetaMap = [
+  { id: "beranda", num: "01", i18nKey: "nav_01" },
+  { id: "about", num: "02", i18nKey: "nav_02" },
+  { id: "journey", num: "03", i18nKey: "nav_03" },
+  { id: "selection", num: "04", i18nKey: "nav_04" },
+  { id: "achievement", num: "05", i18nKey: "nav_05" },
+  { id: "career", num: "06", i18nKey: "nav_06" },
+  { id: "documentation", num: "07", i18nKey: "nav_07" },
+  { id: "certificates", num: "08", i18nKey: "nav_08" },
+  { id: "contact", num: "09", i18nKey: "nav_09" }
+];
+
+function updateActiveNavSection() {
+  const navbar = document.getElementById("mainNavbar");
+  const navHeight = navbar ? navbar.offsetHeight : 72;
+  const scrollPos = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+  // Update thin gold reading progress bar
+  const progressBar = document.getElementById("navScrollProgress");
+  if (progressBar && docHeight > 0) {
+    const pct = Math.min(100, Math.max(0, (scrollPos / docHeight) * 100));
+    progressBar.style.width = pct + "%";
+  }
+
+  // Determine which section is currently in view
+  const triggerPoint = scrollPos + navHeight + window.innerHeight * 0.25;
+  let currentSection = sectionMetaMap[0];
+
+  if (window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 40) {
+    currentSection = sectionMetaMap[sectionMetaMap.length - 1];
+  } else {
+    for (let i = 0; i < sectionMetaMap.length; i++) {
+      const secEl = document.getElementById(sectionMetaMap[i].id);
+      if (secEl && secEl.offsetTop <= triggerPoint) {
+        currentSection = sectionMetaMap[i];
+      }
+    }
+  }
+
+  // Highlight matching nav-link (expands Name on Desktop, keeps others as numbers)
+  document.querySelectorAll("#mainNavbar .nav-link").forEach(link => {
+    const href = link.getAttribute("href");
+    const isMatch = href === "#" + currentSection.id;
+    link.classList.toggle("active", isMatch);
+    if (isMatch) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  // Update live section badge pill on mobile/tablet
+  const activeTextEl = document.getElementById("activeSectionText");
+  if (activeTextEl && i18n[currentLang]) {
+    const label = i18n[currentLang][currentSection.i18nKey] || "";
+    activeTextEl.textContent = `${currentSection.num} • ${label}`;
+  }
+}
+
+let scrollTicking = false;
+window.addEventListener("scroll", function () {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(function () {
+      updateActiveNavSection();
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+window.addEventListener("resize", updateActiveNavSection, { passive: true });
+
+// =========================================================================
+// 11. GSAP 3 + SCROLLTRIGGER BIDIRECTIONAL REPEATING ANIMATIONS (PgUp / PgDn)
+// =========================================================================
+window.addEventListener("load", function () {
+  renderCertificates();
+  updateActiveNavSection();
+
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance repeating when scrolling back up (PgUp) or down (PgDn)
+    gsap.fromTo(".hero-anim",
+      { y: 28, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#beranda",
+          start: "top 90%",
+          end: "bottom 15%",
+          once: false,
+          toggleActions: "play reverse play reverse"
+        }
+      }
+    );
+
+    // Upward Education Arrow gentle floating pulse
+    gsap.to("#eduUpArrow", {
+      y: -7,
+      duration: 1.1,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+    // Bidirectional repeating reveal for all sections (plays on PgDn, reverses & replays on PgUp)
+    gsap.utils.toArray(".reveal-section").forEach(section => {
+      gsap.fromTo(section,
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 86%",
+            end: "bottom 12%",
+            once: false,
+            toggleActions: "play reverse play reverse"
+          }
+        }
+      );
+    });
+
+    // Bidirectional repeating animation for individual cards & timeline items
+    gsap.utils.toArray(".journey-step-card, .doc-slot-card, .contact-card").forEach((card, idx) => {
+      gsap.fromTo(card,
+        { y: 28, opacity: 0, scale: 0.97 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.65,
+          delay: (idx % 4) * 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            end: "bottom 10%",
+            once: false,
+            toggleActions: "play reverse play reverse"
+          }
+        }
+      );
+    });
+  }
+
+  // Smooth keyboard PageUp (PgUp) and PageDown (PgDn) navigation
+  window.addEventListener("keydown", function (e) {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+    if (e.key === "PageDown" || e.key === "PageUp") {
+      e.preventDefault();
+      const direction = e.key === "PageDown" ? 1 : -1;
+      const step = window.innerHeight * 0.85;
+      window.scrollBy({
+        top: direction * step,
+        behavior: "smooth"
+      });
+    }
+  });
+});
