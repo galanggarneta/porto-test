@@ -792,14 +792,13 @@ function applyLanguage(lang) {
   renderCertificates();
 }
 
-const langToggleBtn = document.getElementById("langToggle");
-if (langToggleBtn) {
-  langToggleBtn.addEventListener("click", function () {
+document.querySelectorAll(".lang-toggle-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
     const nextLang = currentLang === "id" ? "en" : "id";
     applyLanguage(nextLang);
     showToast(nextLang === "id" ? "Bahasa diubah ke Bahasa Indonesia" : "Language switched to English");
   });
-}
+});
 
 // =========================================================================
 // 8. FILTER TABS FOR CERTIFICATES & DOCUMENTATION
