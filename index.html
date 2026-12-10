@@ -24,33 +24,39 @@
   <!-- STICKY NAVIGATION BAR                                                 -->
   <!-- ===================================================================== -->
   <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-kemenhub sticky-top py-2">
-    <div class="container">
-      <!-- Left Group: Language Switcher on the Far Left + Full Name -->
-      <div class="d-flex align-items-center gap-2 gap-sm-3">
-        <div class="lang-toggle-btn flex-shrink-0" id="langToggle" role="button" tabindex="0" aria-label="Switch Language ID or EN">
+    <div class="container flex-wrap flex-lg-nowrap">
+      <!-- Left Group: Desktop Language Switcher on the Far Left + Full Name -->
+      <div class="d-flex align-items-center gap-2 gap-lg-3 flex-grow-1 flex-lg-grow-0 min-w-0">
+        <div class="lang-toggle-btn d-none d-lg-inline-flex flex-shrink-0" role="button" tabindex="0" aria-label="Switch Language ID or EN">
           <span class="lang-option active" data-lang="id">ID</span>
           <span class="lang-option" data-lang="en">EN</span>
         </div>
 
-        <a class="navbar-brand m-0 text-truncate" href="#beranda">
+        <a class="navbar-brand m-0" href="#beranda">
           NURTALITA FAZURA DAMAYANTI, <span style="color:#F3D266;">A.Md.Tra.</span>
         </a>
       </div>
 
-      <!-- Mobile/Tablet Active Section Indicator & Hamburger Button -->
-      <div class="d-flex align-items-center gap-2 d-lg-none">
-        <span class="active-section-pill" id="activeSectionBadge" aria-live="polite">
-          <span class="active-section-dot"></span>
-          <span id="activeSectionText">01 • Beranda</span>
-        </span>
-
-        <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" aria-controls="navbarNavContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      </div>
+      <!-- Mobile Far-Right Corner Hamburger Button -->
+      <button class="navbar-toggler border-0 shadow-none p-1 ms-2 flex-shrink-0 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" aria-controls="navbarNavContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
       <!-- Navigation Links: Numbers Only when Inactive, Number + Name when Active -->
       <div class="collapse navbar-collapse" id="navbarNavContent">
+        <!-- Mobile-Only Language Switcher & Active Section Indicator inside 3-Line Menu -->
+        <div class="d-flex d-lg-none justify-content-between align-items-center pt-3 pb-2 mt-2 border-top border-warning border-opacity-25">
+          <span class="active-section-pill" id="activeSectionBadge" aria-live="polite">
+            <span class="active-section-dot"></span>
+            <span id="activeSectionText">01 • Beranda</span>
+          </span>
+
+          <div class="lang-toggle-btn flex-shrink-0" role="button" tabindex="0" aria-label="Switch Language ID or EN">
+            <span class="lang-option active" data-lang="id">ID</span>
+            <span class="lang-option" data-lang="en">EN</span>
+          </div>
+        </div>
+
         <ul class="navbar-nav ms-auto mt-2 mt-lg-0 gap-1 align-items-lg-center">
           <li class="nav-item">
             <a class="nav-link active" href="#beranda" data-tooltip="Beranda">
@@ -271,7 +277,7 @@
                 <div class="poltrada-logo-box">
                   <img
                     id="poltradaLogoImg"
-                    src="logo-poltrada.png"
+                    src="logo-poltrada.jpeg"
                     alt="Logo POLTRADA Bali"
                     onerror="window.handleLogoFallback && window.handleLogoFallback(this)"
                   />
